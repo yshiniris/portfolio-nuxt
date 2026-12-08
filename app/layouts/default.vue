@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { navLinks } from '~/data/navigation'
+import { profile, socialLinks } from '~/data/profile'
+
+const fullName = `${profile.firstName} ${profile.middleName} ${profile.lastName}`
 
 // Mobile menu state lives here because the DaisyUI drawer wraps the whole page
 const isMenuOpen = ref(false)
@@ -39,7 +42,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <main class="flex-1">
         <slot />
       </main>
-      <AppFooter />
+      <AppFooter
+        :full-name="fullName"
+        :role="profile.role"
+        :links="navLinks"
+        :socials="socialLinks"
+      />
     </div>
 
     <AppMobileMenu :links="navLinks" @close="isMenuOpen = false" />
