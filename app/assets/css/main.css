@@ -61,6 +61,20 @@
 
   --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
 
+  /* Entrance animation: `animate-fade-up` (+ `[animation-delay:...]` to stagger) */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   --spacing-header: 4rem;
 }
 
@@ -111,14 +125,9 @@
   }
 }
 
+/* Temporary aliases for the Task 1 footer; removed when AppFooter is rebuilt (Task 2.2) */
 :root {
-  --color-surface: var(--color-base-200);
   --color-border: var(--color-line);
-  --color-text: var(--color-base-content);
   --color-text-muted: var(--color-muted);
-  --header-height: var(--spacing-header);
-  --space-1: 0.5rem;
-  --space-2: 1rem;
   --space-3: 1.5rem;
-  --space-4: 2rem;
 }
