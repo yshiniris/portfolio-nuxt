@@ -3,7 +3,7 @@ import { profile, socialLinks } from '~/data/profile'
 </script>
 
 <template>
-  <HomeHero
+  <HomePage
     :first-name="profile.firstName"
     :middle-name="profile.middleName"
     :last-name="profile.lastName"

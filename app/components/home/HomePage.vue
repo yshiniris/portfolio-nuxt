@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SocialLink } from '~/data/profile'
+import type { ImageAsset, SocialLink } from '~/data/profile'
 
 defineProps<{
   firstName: string
@@ -7,7 +7,7 @@ defineProps<{
   lastName: string
   role: string
   intro: string
-  portrait: { src: string, alt: string, width: number, height: number }
+  portrait: ImageAsset
   socials: SocialLink[]
 }>()
 </script>
@@ -69,17 +69,7 @@ defineProps<{
 
       <!-- Portrait -->
       <div class="order-1 mx-auto w-full max-w-60 animate-fade-up [animation-delay:200ms] sm:max-w-xs md:order-2 md:max-w-none lg:max-w-sm">
-        <div class="relative">
-          <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-primary/40" aria-hidden="true" />
-          <img
-            :src="portrait.src"
-            :alt="portrait.alt"
-            :width="portrait.width"
-            :height="portrait.height"
-            class="relative aspect-4/5 w-full rounded-2xl border border-line object-cover object-top"
-            fetchpriority="high"
-          >
-        </div>
+        <UiFramedImage :image="portrait" priority />
       </div>
     </div>
   </section>
