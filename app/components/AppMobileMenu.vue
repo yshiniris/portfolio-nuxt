@@ -54,6 +54,7 @@ const emit = defineEmits<{
           >
             <span class="font-mono text-xs text-faint">{{ String(index + 1).padStart(2, '0') }}</span>
             {{ link.label }}
+            <span v-if="link.badge" class="badge badge-outline badge-primary badge-sm ml-auto font-mono text-[0.65rem] uppercase">{{ link.badge }}</span>
           </NuxtLink>
         </li>
       </ul>

@@ -1,6 +1,10 @@
 export interface SocialLink {
   label: string
   href: string
+  /** Short, human-readable version of the URL */
+  handle: string
+  /** What visitors will find there */
+  description: string
 }
 
 export interface ImageAsset {
@@ -58,6 +62,16 @@ export const about = {
 }
 
 export const socialLinks: SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.com/yshiniris' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yshin-jimenez-4721653a3/' }
+  {
+    label: 'GitHub',
+    href: 'https://github.com/yshiniris',
+    handle: 'github.com/yshiniris',
+    description: 'Repositories and code'
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/yshin-jimenez-4721653a3/',
+    handle: 'in/yshin-jimenez',
+    description: 'Professional profile'
+  }
 ]
